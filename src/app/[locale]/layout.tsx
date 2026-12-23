@@ -33,7 +33,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} dir={isRtl ? "rtl" : "ltr"} translate="no" className={fontVars}>
       <body className={`portfolio-site bg-[#F7F4EF] text-[#17140F] antialiased min-h-screen flex flex-col justify-between selection:bg-[#F05A1A] selection:text-white relative`}>
         <AnimatedBackground />
-        <LampSwitch />
+        <LampSwitch locale={locale} />
         <NextIntlClientProvider messages={messages} locale={locale}>
           <Navbar />
           <main className="flex-grow relative z-10 overflow-x-clip">{children}</main>
