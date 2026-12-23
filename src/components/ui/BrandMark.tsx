@@ -35,7 +35,7 @@ export function BrandMark({ className, tone = "light", ring = true }: Props) {
 
   return (
     <svg
-      className={className}
+      className={`brand-mark ${className ?? ""}`}
       viewBox={ring ? "320 370 1110 1110" : "330 570 1080 750"}
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
