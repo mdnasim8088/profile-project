@@ -6,6 +6,7 @@ import { sora, manrope, jetbrainsMono, ibmPlexArabic } from "@/styles/fonts";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/footer/Footer";
 import { AnimatedBackground } from "@/components/layout/AnimatedBackground";
+import LampSwitch from "@/components/ui/LampSwitch";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -30,8 +31,9 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} dir={isRtl ? "rtl" : "ltr"} translate="no" className={fontVars}>
-      <body className={`bg-[#F7F4EF] text-[#17140F] antialiased min-h-screen flex flex-col justify-between selection:bg-[#F05A1A] selection:text-white relative`}>
+      <body className={`portfolio-site bg-[#F7F4EF] text-[#17140F] antialiased min-h-screen flex flex-col justify-between selection:bg-[#F05A1A] selection:text-white relative`}>
         <AnimatedBackground />
+        <LampSwitch />
         <NextIntlClientProvider messages={messages} locale={locale}>
           <Navbar />
           <main className="flex-grow relative z-10 overflow-x-clip">{children}</main>

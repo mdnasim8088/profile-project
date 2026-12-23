@@ -549,3 +549,27 @@ button:active, a.btn-interactive:active {
     scroll-behavior: auto !important;
   }
 }
+
+/* Lamp switch: dark mode colour overrides only (layout/content unchanged) */
+body.portfolio-site{transition:background-color .5s ease,color .5s ease}
+html[data-theme="dark"] body.portfolio-site{background-color:#17140F!important;color:#F7F4EF!important}
+html[data-theme="dark"] .portfolio-site [class*="bg-[#F7F4EF]"],
+html[data-theme="dark"] .portfolio-site [class*="bg-[#F7F7F7]"]{background-color:#17140F!important}
+html[data-theme="dark"] .portfolio-site [class*="bg-[#EFEAE2]"],
+html[data-theme="dark"] .portfolio-site [class*="bg-[#FFFFFF]"],
+html[data-theme="dark"] .portfolio-site [class*="bg-white"]{background-color:#221E19!important}
+html[data-theme="dark"] .portfolio-site [class*="text-[#17140F]"],
+html[data-theme="dark"] .portfolio-site [class*="text-[#222325]"]{color:#F7F4EF!important}
+html[data-theme="dark"] .portfolio-site [class*="text-[#5C564E]"],
+html[data-theme="dark"] .portfolio-site [class*="text-[#62646A]"]{color:#CFC6B8!important}
+html[data-theme="dark"] .portfolio-site [class*="text-[#8F877C]"],
+html[data-theme="dark"] .portfolio-site [class*="text-[#74767E]"],
+html[data-theme="dark"] .portfolio-site [class*="text-[#A39A8E]"]{color:#A79C8D!important}
+html[data-theme="dark"] .portfolio-site [class*="border-[#E4DDD2]"],
+html[data-theme="dark"] .portfolio-site [class*="border-[#E4E5E7]"],
+html[data-theme="dark"] .portfolio-site [class*="border-[#EFEAE2]"],
+html[data-theme="dark"] .portfolio-site [class*="border-[#D6CEC2]"]{border-color:#3A342C!important}
+html[data-theme="dark"] .portfolio-site .glass-dark{background:rgba(23,20,15,.88);border-color:#3A342C}
+html[data-theme="dark"] .portfolio-site input,
+html[data-theme="dark"] .portfolio-site textarea,
+html[data-theme="dark"] .portfolio-site select{background-color:#221E19;color:#F7F4EF;border-color:#3A342C}
