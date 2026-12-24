@@ -9,6 +9,7 @@ import { AnimatedBackground } from "@/components/layout/AnimatedBackground";
 import LampSwitch from "@/components/ui/LampSwitch";
 import DarkMeteors from "@/components/ui/DarkMeteors";
 import DarkCaustics from "@/components/ui/DarkCaustics";
+import DarkBeams from "@/components/ui/DarkBeams";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -36,6 +37,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <body className={`portfolio-site bg-[#F7F4EF] text-[#17140F] antialiased min-h-screen flex flex-col justify-between selection:bg-[#F05A1A] selection:text-white relative`}>
         <AnimatedBackground />
         <DarkCaustics />
+        <DarkBeams />
         <DarkMeteors />
         <LampSwitch locale={locale} />
         <NextIntlClientProvider messages={messages} locale={locale}>
