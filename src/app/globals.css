@@ -641,10 +641,14 @@ html[data-theme="dark"] .portfolio-site .ring-comet{background:conic-gradient(fr
 /* Dark mode: steel/grey muted text and logo fully white */
 html[data-theme="dark"] .portfolio-site [class*="text-[#B5AC9F]"],
 html[data-theme="dark"] .portfolio-site [class*="text-[#BDB4A7]"]{color:#FFFFFF!important}
-html[data-theme="dark"] .portfolio-site .brand-mark g,
-html[data-theme="dark"] .portfolio-site .brand-mark polygon,
+html[data-theme="dark"] .portfolio-site .brand-mark g:not(.brand-t),
+html[data-theme="dark"] .portfolio-site .brand-mark :not(.brand-t) > polygon,
 html[data-theme="dark"] .portfolio-site .brand-mark path{fill:#FFFFFF!important}
 html[data-theme="dark"] .portfolio-site .brand-mark .brand-ring{fill:rgba(255,255,255,.55)!important}
+/* Logo: left T carries the deep-lime gradient in dark mode, rest stays white */
+html[data-theme="dark"] .portfolio-site .brand-mark .brand-t-stop-1{stop-color:#2F5D1F}
+html[data-theme="dark"] .portfolio-site .brand-mark .brand-t-stop-2{stop-color:#5FA832}
+html[data-theme="dark"] .portfolio-site .brand-mark .brand-t-stop-3{stop-color:#B7DE7E}
 
 /* Dark mode audit: every section deep lime-black, brackets lime, text white */
 html[data-theme="dark"] .portfolio-site section,

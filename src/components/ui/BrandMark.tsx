@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 type Props = {
   className?: string;
   /** "light" for paper backgrounds, "dark" for ink backgrounds */
@@ -30,6 +32,7 @@ const RING_PARTS = [
 ];
 
 export function BrandMark({ className, tone = "light", ring = true }: Props) {
+  const gradientId = useId().replace(/:/g, "");
   const aFill = tone === "dark" ? "#F7F4EF" : "#17140F";
   const ringFill = tone === "dark" ? "rgba(247, 244, 239, 0.35)" : "rgba(23, 20, 15, 0.3)";
 
@@ -41,6 +44,13 @@ export function BrandMark({ className, tone = "light", ring = true }: Props) {
       aria-hidden="true"
       focusable="false"
     >
+      <defs>
+        <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop className="brand-t-stop-1" offset="0%" stopColor="#FF9A4D" />
+          <stop className="brand-t-stop-2" offset="52%" stopColor="#F05A1A" />
+          <stop className="brand-t-stop-3" offset="100%" stopColor="#D6360E" />
+        </linearGradient>
+      </defs>
       {ring && (
         <g className="brand-ring" fill={ringFill}>
           {RING_PARTS.map((d, i) => (
@@ -48,7 +58,7 @@ export function BrandMark({ className, tone = "light", ring = true }: Props) {
           ))}
         </g>
       )}
-      <g fill="#F05A1A">
+      <g className="brand-t" fill={`url(#${gradientId})`}>
         {T_PARTS.map((p, i) => (
           <polygon key={i} points={p} />
         ))}
